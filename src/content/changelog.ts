@@ -30,6 +30,43 @@ export const CHANGELOG_REPOS = ["aoox-api", "aoox-web", "aoox-cli", "aoox-landin
 
 export const RELEASES: Release[] = [
   {
+    version: "0.1.3",
+    date: "2026-12-01",
+    channel: "stable",
+    groups: [
+      {
+        kind: "added",
+        items: [
+          {
+            id: "**`aoox config list|get|set`** untuk pengaturan CLI. Satu-satunya pengaturan saat ini adalah `public-dns-check` (`on`/`off`, default `on`); menjalankan `aoox login` tidak menghapusnya.",
+            en: "**`aoox config list|get|set`** for CLI settings. The only setting for now is `public-dns-check` (`on`/`off`, default `on`); logging in keeps it.",
+          },
+        ],
+      },
+      {
+        kind: "fixed",
+        items: [
+          {
+            id: "**Domain registry tidak lagi berakhir dengan sertifikat bawaan Traefik** (`docker push` gagal dengan `x509: certificate is valid for ….traefik.default`): proxy yang berjalan tanpa resolver Let's Encrypt dibuat ulang sekali sebelum host https diberi label (domain registry, domain aplikasi, deploy, stack, admin database) dan saat API start, sehingga cukup memperbarui aoox. Aplikasi yang dirutekan mati beberapa detik saat itu.",
+            en: "**A registry domain no longer ends up with Traefik's built-in certificate** (`docker push` failing with `x509: certificate is valid for ….traefik.default`): a proxy running without the Let's Encrypt resolver is recreated once before https hosts are labelled (registry domain, application domains, deploys, stacks, database admin hosts) and at API start, so updating aoox is enough. Routed apps are down for a few seconds when that happens.",
+          },
+          {
+            id: "**Registry yang sedang restart menjawab 503 dengan pesan jelas, bukan 500 polos**, dan halaman Registry mencoba ulang otomatis lalu menampilkan alasannya dengan tombol Coba lagi. Dashboard juga memberi tahu lewat toast saat menyimpan domain membuat ulang proxy.",
+            en: "**A registry that is restarting answers 503 with a clear message instead of a bare 500**, and the Registry page retries automatically and then shows the reason with a Retry button. The dashboard also tells you with a toast when saving a domain recreated the proxy.",
+          },
+          {
+            id: "**`aoox registry build` dan `aoox registry push` menjelaskan error sertifikat bawaan Traefik** (apa yang perlu dicek: email ACME proxy, DNS only di Cloudflare, port 80) dan mendeteksi cache DNS lokal yang basi lewat resolver publik 1.1.1.1, lengkap dengan perintah flush untuk OS Anda. Pengecekan itu bisa dimatikan dengan `aoox config set public-dns-check off`.",
+            en: "**`aoox registry build` and `aoox registry push` explain the Traefik default certificate error** (what to check: the proxy ACME email, DNS only in Cloudflare, port 80) and detect a stale local DNS cache through the public resolver 1.1.1.1, with the flush command for your OS. The check can be turned off with `aoox config set public-dns-check off`.",
+          },
+          {
+            id: "**Dokumentasi**: troubleshooting untuk error `traefik.default`, catatan agar domain registry tetap **DNS only** di Cloudflare (mode proxied membatasi body request, 100 MB di paket Free, sehingga push layer besar gagal dengan 413), dan halaman `aoox config`.",
+            en: "**Docs**: troubleshooting for the `traefik.default` error, a note to keep the registry domain **DNS only** in Cloudflare (proxied mode caps request bodies, 100 MB on the Free plan, so large layer pushes fail with 413), and the `aoox config` page.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.2",
     date: "2026-11-24",
     channel: "stable",

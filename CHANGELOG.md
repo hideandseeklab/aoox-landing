@@ -8,6 +8,10 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+## [0.1.3] - 2026-12-01
+
+Documentation updates: troubleshooting for the Traefik default certificate error, a note to keep the registry domain DNS only in Cloudflare, and the new `aoox config` command with its public DNS check.
+
 ### Added
 
 - Docs: `aoox config` (list/get/set) and the "Public DNS check" section on the CLI pages (EN and ID): on the Traefik default certificate error the CLI asks the public resolver 1.1.1.1 (Cloudflare) for the registry host to spot a stale local DNS cache, and `aoox config set public-dns-check off` turns it off.
@@ -543,7 +547,8 @@ First stable release of the site and docs. The docs and the changelog page now d
   previews, registry, webhooks, user roles, the CLI, and troubleshooting.
 - Static export + automatic deploy to GitHub Pages on every push to `main`.
 
-[Unreleased]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.2...HEAD
+[Unreleased]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.3...HEAD
+[0.1.3]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.0...v0.1.1
 [0.1.0]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.0-rc.1...v0.1.0
