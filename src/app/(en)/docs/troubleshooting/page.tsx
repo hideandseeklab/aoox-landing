@@ -177,7 +177,7 @@ const DOMAIN: Row[] = [
   [
     <>Self-signed certificate / <em>TRAEFIK DEFAULT CERT</em></>,
     "ACME failed: DNS isn't correct yet, port 80 is closed, a rate limit, or the email was empty at provision time.",
-    <><Code>docker logs -f aoox-proxy</Code>; test with <Code>PROXY_ACME_STAGING=true</Code>.</>,
+    <><Code>docker logs -f aoox-proxy</Code>; test with <Code>PROXY_ACME_STAGING=true</Code>. If the email was set after the proxy was provisioned, saving the domain again recreates the proxy once with it (the dashboard says so); you can also remove and provision the proxy yourself. <Code>docker push</Code> showing <Code>certificate is valid for ….traefik.default</Code> is this same problem.</>,
   ],
   [
     <>Redirect loop</>,

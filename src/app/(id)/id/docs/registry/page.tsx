@@ -192,7 +192,8 @@ docker push localhost:5000/tools/myimage:1.0`}</Pre>
         termasuk node lain di Swarm.
       </P>
       <Ul>
-        <li>Butuh proxy sudah diaktifkan (lihat <DocLink href="/id/docs/domain">Proxy &amp; domain</DocLink>) dengan <Code>PROXY_ACME_EMAIL</Code> terisi.</li>
+        <li>Butuh proxy sudah diaktifkan (lihat <DocLink href="/id/docs/domain">Proxy &amp; domain</DocLink>) dengan email ACME terisi (jika proxy diaktifkan sebelum email ada, menerapkan domain membuatnya ulang sekali agar bisa menerbitkan sertifikat).</li>
+        <li>Di Cloudflare, set record registry ke <strong>DNS only</strong> (awan abu-abu), bukan proxied. Mode proxied membatasi ukuran body request (100 MB per request di paket Free), sehingga push layer image besar gagal dengan <Code>413</Code>, dan penerbitan sertifikat tersembunyi dari server. Jika <Code>aoox registry build</Code> melaporkan registry masih memakai sertifikat bawaan proxy, periksa hal ini, email ACME, dan port 80 yang harus terjangkau, lalu terapkan domain lagi.</li>
         <li>
           Isi field <strong>Domain kustom</strong> di kartu Registry lokal
           (owner/admin) lalu <strong>Terapkan</strong> — container di-recreate
@@ -343,6 +344,7 @@ docker push localhost:5000/tools/myimage:1.0`}</Pre>
         head={["Gejala", "Penyebab & solusi"]}
         rows={[
           ["Deploy gagal: No self-hosted registry", "Aktifkan registry lokal dulu."],
+          ["docker push ke domain: x509: certificate is valid for …traefik.default, not <domain>", <>Traefik menyajikan sertifikat bawaannya karena proxy yang berjalan tidak punya resolver Let&apos;s Encrypt (diaktifkan sebelum email ACME diisi). Pastikan email sudah diisi, lalu terapkan domain lagi: aoox membuat ulang proxy sekali dengan email itu (aplikasi yang dirutekan mati beberapa detik) dan sertifikat terbit pada permintaan pertama.</>],
           ["Push manual: http: server gave HTTP response to HTTPS client", <><Code>REGISTRY_PUBLIC_HOST</Code> bukan localhost tanpa TLS. Tambahkan ke <Code>insecure-registries</Code> atau pasang reverse proxy TLS.</>],
           ["Disk tetap penuh setelah hapus tag", <>Jalankan Garbage collect, atau Bersihkan sekarang di strip disk di atas halaman Docker.</>],
           ["Repository “0 tag” tidak hilang walau sudah Garbage collect", "Garbage collect tidak pernah menghapus repository itu sendiri, hanya blob yang tidak terpakai. Pakai tombol Hapus image di header repository tersebut."],

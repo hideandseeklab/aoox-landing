@@ -177,7 +177,7 @@ const DOMAIN: Row[] = [
   [
     <>Sertifikat self-signed / <em>TRAEFIK DEFAULT CERT</em></>,
     "ACME gagal: DNS belum benar, port 80 tertutup, rate limit, atau email kosong saat diaktifkan.",
-    <><Code>docker logs -f aoox-proxy</Code>; uji dengan <Code>PROXY_ACME_STAGING=true</Code>.</>,
+    <><Code>docker logs -f aoox-proxy</Code>; uji dengan <Code>PROXY_ACME_STAGING=true</Code>. Jika email diisi setelah proxy diaktifkan, menyimpan ulang domain membuat ulang proxy sekali dengan email itu (dashboard memberi tahu); Anda juga bisa menghapus lalu mengaktifkan proxy sendiri. <Code>docker push</Code> yang menampilkan <Code>certificate is valid for ….traefik.default</Code> adalah masalah yang sama.</>,
   ],
   [
     <>Redirect loop</>,

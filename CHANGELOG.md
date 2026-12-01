@@ -8,6 +8,15 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+### Added
+
+- Docs: `aoox config` (list/get/set) and the "Public DNS check" section on the CLI pages (EN and ID): on the Traefik default certificate error the CLI asks the public resolver 1.1.1.1 (Cloudflare) for the registry host to spot a stale local DNS cache, and `aoox config set public-dns-check off` turns it off.
+
+### Fixed
+
+- Docs: troubleshooting notes for `docker push` failing with `x509: certificate is valid for ….traefik.default` after setting a registry domain (the proxy was provisioned before the ACME email existed; aoox now recreates it automatically when the domain is applied).
+- Docs: the registry page now says to keep the registry domain **DNS only** in Cloudflare (proxied mode caps request bodies, 100 MB per request on the Free plan, so large layer pushes fail with 413, and certificate issuance is hidden), and what to check when `aoox registry build` reports the proxy default certificate.
+
 ## [0.1.2] - 2026-11-24
 
 Documentation updates: panel updates and `aoox reinstall` only touch `api` and `web`, and `aoox reinstall` pulls before it backs up or rewrites files.

@@ -199,7 +199,8 @@ docker push localhost:5000/tools/myimage:1.0`}</Pre>
         Swarm nodes.
       </P>
       <Ul>
-        <li>Needs the proxy already provisioned (see <DocLink href="/docs/domain">Proxy &amp; domain</DocLink>) with <Code>PROXY_ACME_EMAIL</Code> set.</li>
+        <li>Needs the proxy already provisioned (see <DocLink href="/docs/domain">Proxy &amp; domain</DocLink>) with an ACME email set (if the proxy was provisioned before the email existed, applying the domain recreates it once so it can issue certificates).</li>
+        <li>In Cloudflare, set the registry record to <strong>DNS only</strong> (grey cloud), not proxied. Proxied mode caps request bodies (100 MB per request on the Free plan), so pushing large image layers fails with <Code>413</Code>, and it hides the certificate issuance from the server. If <Code>aoox registry build</Code> reports that the registry is still served by the proxy&apos;s default certificate, check this, the ACME email and that port 80 is reachable, then apply the domain again.</li>
         <li>
           Fill in the <strong>Custom domain</strong> field on the Local
           registry card (owner/admin), then <strong>Apply</strong> — the
@@ -354,6 +355,7 @@ docker push localhost:5000/tools/myimage:1.0`}</Pre>
         rows={[
           ["Deploy fails: No self-hosted registry", "Provision the local registry first."],
           ["docker push to IP:5000: connection refused", <>The registry port listens on <Code>127.0.0.1</Code> by default. Use a <DocLink href="/docs/registry#reach">custom domain</DocLink>, or set <Code>REGISTRY_PUBLISH_ADDRESS=0.0.0.0</Code> and recreate the registry container.</>],
+          ["docker push to the domain: x509: certificate is valid for …traefik.default, not <domain>", <>Traefik is serving its built-in certificate because the running proxy has no Let&apos;s Encrypt resolver (it was provisioned before the ACME email was set). Make sure the email is set, then apply the domain again: aoox recreates the proxy once with the email (routed apps are down for a few seconds) and the certificate is issued on the first request.</>],
           ["Manual push: http: server gave HTTP response to HTTPS client", <><Code>REGISTRY_PUBLIC_HOST</Code> isn&apos;t localhost, without TLS. Add it to <Code>insecure-registries</Code>, or set up a TLS reverse proxy.</>],
           ["Disk still full after deleting tags", <>Run Garbage collect, or Clean now in the disk strip at the top of the Docker page.</>],
           ["A “0 tags” repository won’t disappear even after Garbage collect", "Garbage collect never deletes the repository itself, only unused blobs. Use the Delete image button on that repository's header row."],

@@ -81,6 +81,11 @@ const COMMANDS = [
     flags: "--show, --reset, --yes/-y",
   },
   {
+    cmd: "aoox config",
+    what: "Menampilkan (list), membaca (get) atau mengubah (set) pengaturan CLI. Satu-satunya pengaturan: public-dns-check (on/off, bawaan on); lihat \"Cek DNS publik\" di bawah. Tidak pernah mencetak token.",
+    flags: "list | get <key> | set <key> <on|off>",
+  },
+  {
     cmd: "aoox update",
     what: "Memperbarui CLI aoox itu sendiri dari npm (menggantikan update panel yang lama — lihat aoox update panel).",
     flags: "--check",
@@ -361,6 +366,30 @@ Not connected — run: aoox login`}</Pre>
         <Code>Registry   (could not check: panel unreachable)</Code>; alamat
         registry <Code>localhost:…</Code> mendapat peringatan singkat untuk
         mengatur domain dengan <Code>aoox registry domain --set &lt;host&gt;</Code>.
+      </P>
+
+      <H2 id="public-dns-check">Cek DNS publik</H2>
+      <P>
+        Kalau <Code>aoox registry build</Code> atau{" "}
+        <Code>aoox registry push</Code> mendapati domain registry masih
+        memakai sertifikat bawaan Traefik dari proxy, CLI juga
+        membandingkan hasil resolve di komputermu dengan jawaban resolver
+        publik <Code>1.1.1.1</Code> (Cloudflare). Kalau berbeda, biasanya
+        cache DNS lokal sudah basi, misalnya setelah Cloudflare diganti
+        antara DNS only dan Proxied, dan pesannya menjelaskan cara
+        membersihkannya. Pencarian ini hanya terjadi pada error itu, tidak
+        pernah pada penggunaan normal, dan satu-satunya yang dikirim ke
+        1.1.1.1 adalah nama host. Untuk mematikannya:
+      </P>
+      <Pre>{`$ aoox config set public-dns-check off
+$ aoox config get public-dns-check
+off
+$ aoox config list
+public-dns-check  off`}</Pre>
+      <P>
+        Pengaturan disimpan di file config CLI, bersebelahan dengan data
+        login. Kalau dimatikan, pesan hanya berisi petunjuk singkat untuk
+        membersihkan cache DNS.
       </P>
 
       <H2 id="link-deploy">Build & deploy dari repo lokal</H2>

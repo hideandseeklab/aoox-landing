@@ -106,6 +106,11 @@ const COMMANDS = [
     flags: "--show, --reset, --yes/-y",
   },
   {
+    cmd: "aoox config",
+    what: "Lists (list), prints (get) or changes (set) CLI settings. The only setting is public-dns-check (on/off, default on); see \"Public DNS check\" below. Never prints tokens.",
+    flags: "list | get <key> | set <key> <on|off>",
+  },
+  {
     cmd: "aoox update",
     what: "Updates the aoox CLI itself from npm (replaces the old panel update — see aoox update panel).",
     flags: "--check",
@@ -368,6 +373,30 @@ Not connected — run: aoox login`}</Pre>
         <Code>Registry   (could not check: panel unreachable)</Code>; a{" "}
         <Code>localhost:…</Code> registry address gets a short warning to set
         a domain with <Code>aoox registry domain --set &lt;host&gt;</Code>.
+      </P>
+
+      <H2 id="public-dns-check">Public DNS check</H2>
+      <P>
+        If <Code>aoox registry build</Code> or <Code>aoox registry push</Code>{" "}
+        finds that the registry domain still answers with the proxy&apos;s
+        built-in Traefik certificate, the CLI also compares what your
+        computer resolves for that host with what the public resolver{" "}
+        <Code>1.1.1.1</Code> (Cloudflare) answers. Different answers usually
+        mean a stale local DNS cache, for example after switching Cloudflare
+        between DNS only and Proxied, and the message then tells you how to
+        flush it. This lookup happens only on that error, never on a normal
+        run, and the host name is the only thing sent to 1.1.1.1. To turn it
+        off:
+      </P>
+      <Pre>{`$ aoox config set public-dns-check off
+$ aoox config get public-dns-check
+off
+$ aoox config list
+public-dns-check  off`}</Pre>
+      <P>
+        The setting is stored in the CLI&apos;s own config file next to your
+        login. With it off the message keeps only a short hint to flush the
+        DNS cache.
       </P>
 
       <H2 id="link-deploy">Build & deploy from a local repo</H2>
