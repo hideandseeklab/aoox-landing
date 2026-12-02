@@ -1034,15 +1034,15 @@ The panel will restart for a few seconds to apply it — the connection to this 
         alih-alih menebak.
       </P>
       <Pre>{`$ aoox update --check
-Update available: aoox CLI 0.1.3 → 0.1.4
+Update available: aoox CLI 0.1.4 → 0.1.5
 Run: aoox update
 
 $ aoox update
-==> npm i -g @hideandseeklab/aoox@0.1.4
-Updated aoox CLI 0.1.3 → 0.1.4
+==> npm i -g @hideandseeklab/aoox@0.1.5
+Updated aoox CLI 0.1.4 → 0.1.5
 
 $ aoox update
-aoox CLI 0.1.3 is up to date`}</Pre>
+aoox CLI 0.1.4 is up to date`}</Pre>
       <P>
         Kalau registry npm tidak terjangkau, perintah gagal dengan pesan jelas
         (exit status bukan nol).
@@ -1054,7 +1054,7 @@ aoox CLI 0.1.3 is up to date`}</Pre>
         <Code>aoox-web</Code> di registry, bukan sekadar nomor versi.
       </P>
       <Pre>{`$ aoox update panel
-Running version: 0.1.3
+Running version: 0.1.4
   api: hideandseeklab/aoox-api:latest (update available)
   web: hideandseeklab/aoox-web:latest (up to date)
 Update available. Run with --apply to apply it.
