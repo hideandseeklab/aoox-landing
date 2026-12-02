@@ -97,8 +97,8 @@ const DEPLOY: Row[] = [
     <><DocLink href="/id/docs/registry">Aktifkan registry</DocLink> dulu.</>,
   ],
   [
-    <>Push ke domain registry gagal: <em>unknown: Client Closed Request</em> pada layer besar</>,
-    <>Proxy memutus unggahan: batas waktu baca Traefik (bawaan 60 dtk) lebih pendek dari waktu yang dibutuhkan layer untuk terunggah.</>,
+    <>Push layer besar ke domain registry gagal: <em>unknown: Client Closed Request</em> atau <em>invalid content range</em></>,
+    <>Proxy memutus unggahan: batas waktu baca Traefik (bawaan 60 dtk) lebih pendek dari waktu yang dibutuhkan layer untuk terunggah. Pesan yang muncul tergantung di titik mana unggahan terputus; percobaan ulang yang melanjutkan dari titik itu gagal dengan <em>invalid content range</em>.</>,
     <>Naikkan <strong>Batas waktu baca</strong> di Infrastruktur<PathArrow />Reverse proxy (misalnya 10 menit), konfirmasi pembuatan ulang proxy, lalu push lagi — lihat <DocLink href="/id/docs/konfigurasi-proxy#read-timeout">Batas waktu baca</DocLink>. Berlaku untuk semua lalu lintas di port 80/443.</>,
   ],
   [

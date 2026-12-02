@@ -97,8 +97,8 @@ const DEPLOY: Row[] = [
     <><DocLink href="/docs/registry">Provision the registry</DocLink> first.</>,
   ],
   [
-    <>Pushing to the registry domain fails: <em>unknown: Client Closed Request</em> on a large layer</>,
-    <>The proxy cut the upload: Traefik&apos;s read timeout (60 s by default) is shorter than the time the layer needs to upload.</>,
+    <>Pushing to the registry domain fails on a large layer: <em>unknown: Client Closed Request</em> or <em>invalid content range</em></>,
+    <>The proxy cut the upload: Traefik&apos;s read timeout (60 s by default) is shorter than the time the layer needs to upload. Which message appears depends on where the upload was cut; a retry that resumes from the cut point fails with <em>invalid content range</em>.</>,
     <>Raise <strong>Read timeout</strong> under Infrastructure<PathArrow />Reverse proxy (for example 10 minutes), confirm the proxy recreation, and push again — see <DocLink href="/docs/proxy-configuration#read-timeout">Read timeout</DocLink>. It applies to all traffic on ports 80/443.</>,
   ],
   [

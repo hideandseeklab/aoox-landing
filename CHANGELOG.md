@@ -14,7 +14,7 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ### Added
 
-- Docs (English and Indonesian): troubleshooting entry for `unknown: Client Closed Request` when pushing a large layer to the registry domain.
+- Docs (English and Indonesian): troubleshooting entry for `unknown: Client Closed Request` or `invalid content range` when pushing a large layer to the registry domain.
 
 ## [0.1.3] - 2026-12-01
 
