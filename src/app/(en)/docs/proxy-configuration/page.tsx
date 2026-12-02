@@ -160,23 +160,41 @@ export default function Page() {
       </P>
       <Ul>
         <li>
-          Set <strong>Proxy read timeout</strong> under Infrastructure
-          <PathArrow />Environment (owner), or <Code>PROXY_READ_TIMEOUT</Code>{" "}
-          in <Code>.env.dist</Code>: whole seconds (<Code>300</Code>) or a
-          duration (<Code>300s</Code>, <Code>5m</Code>), from 1 to 86400. Empty
-          means Traefik&apos;s default; an invalid value is ignored with a warning in the API log.
+          Set <strong>Read timeout</strong> under Infrastructure
+          <PathArrow />Reverse proxy (owner): <strong>Default</strong> (60
+          s), <strong>10 minutes</strong>, <strong>1 hour</strong> or a
+          custom value (<Code>300</Code>, <Code>5m</Code>, <Code>1h30m</Code>;
+          1 second to 24 hours). The value is stored in the panel database,
+          separately for the aoox host proxy and for each remote server proxy
+          (pick it with <strong>Proxy on</strong> at the top of the page).
         </li>
         <li>
-          It is <strong>static</strong> proxy configuration, so it only takes
-          effect when the proxy is installed again: use{" "}
-          <strong>Reinstall proxy</strong> on the Reverse proxy page (a few
-          seconds without service; certificates and routes are kept). The page
-          shows the value the running proxy uses and warns when it differs from
-          the setting.
+          It is <strong>static</strong> proxy configuration, so saving a change
+          on a running proxy recreates the Traefik container after you confirm
+          (a few seconds without service for every domain on it; certificates,
+          routes and the DNS-01 setup are kept). A stopped or missing proxy only
+          saves the value. The card shows what is configured and warns when
+          the running proxy still uses another value; <strong>Apply</strong>{" "}
+          recreates it.
         </li>
         <li>
-          The setting belongs to the panel and is applied to <strong>every proxy
-          aoox installs</strong>, including the ones on remote servers (reinstall those from Remote servers).
+          It applies to <strong>all traffic through that proxy</strong> on
+          ports 80 and 443, not to one application or to the registry only.
+        </li>
+        <li>
+          The old <Code>PROXY_READ_TIMEOUT</Code> variable in{" "}
+          <Code>.env.dist</Code> still works as a fallback: it is used while no
+          value is stored in the panel (the card then says &ldquo;from the API
+          environment&rdquo;). Choosing <strong>Default</strong> clears the stored
+          value, so the variable (or Traefik&apos;s 60 s) applies again. The field
+          that used to be under Infrastructure<PathArrow />Environment is gone.
+        </li>
+        <li>
+          Pushing a large image layer through the{" "}
+          <DocLink href="/docs/registry">registry</DocLink> domain is the typical
+          case: it fails with <Code>unknown: Client Closed Request</Code> when the
+          upload takes longer than the read timeout. The Registry page warns about
+          it while the proxy runs with 60 s or less; raise the timeout there.
         </li>
         <li>
           Something in front of Traefik has its own limits. For example a

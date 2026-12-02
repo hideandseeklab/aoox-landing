@@ -97,6 +97,11 @@ const DEPLOY: Row[] = [
     <><DocLink href="/docs/registry">Provision the registry</DocLink> first.</>,
   ],
   [
+    <>Pushing to the registry domain fails: <em>unknown: Client Closed Request</em> on a large layer</>,
+    <>The proxy cut the upload: Traefik&apos;s read timeout (60 s by default) is shorter than the time the layer needs to upload.</>,
+    <>Raise <strong>Read timeout</strong> under Infrastructure<PathArrow />Reverse proxy (for example 10 minutes), confirm the proxy recreation, and push again — see <DocLink href="/docs/proxy-configuration#read-timeout">Read timeout</DocLink>. It applies to all traffic on ports 80/443.</>,
+  ],
+  [
     <>Build: <em>repository not found</em> / 128</>,
     "A private repo without a Git credential, an expired token, or the wrong branch.",
     <>Add a credential in Integrations<PathArrow />Git credentials and select it on the application; double-check the branch name.</>,

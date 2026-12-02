@@ -8,6 +8,14 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+### Changed
+
+- Docs (English and Indonesian): the proxy configuration page describes the new Read timeout card on the Reverse proxy page (stored in the panel, confirmation before the proxy is recreated, `PROXY_READ_TIMEOUT` kept as a fallback).
+
+### Added
+
+- Docs (English and Indonesian): troubleshooting entry for `unknown: Client Closed Request` when pushing a large layer to the registry domain.
+
 ## [0.1.3] - 2026-12-01
 
 Documentation updates: troubleshooting for the Traefik default certificate error, a note to keep the registry domain DNS only in Cloudflare, and the new `aoox config` command with its public DNS check.

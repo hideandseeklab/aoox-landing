@@ -97,6 +97,11 @@ const DEPLOY: Row[] = [
     <><DocLink href="/id/docs/registry">Aktifkan registry</DocLink> dulu.</>,
   ],
   [
+    <>Push ke domain registry gagal: <em>unknown: Client Closed Request</em> pada layer besar</>,
+    <>Proxy memutus unggahan: batas waktu baca Traefik (bawaan 60 dtk) lebih pendek dari waktu yang dibutuhkan layer untuk terunggah.</>,
+    <>Naikkan <strong>Batas waktu baca</strong> di Infrastruktur<PathArrow />Reverse proxy (misalnya 10 menit), konfirmasi pembuatan ulang proxy, lalu push lagi — lihat <DocLink href="/id/docs/konfigurasi-proxy#read-timeout">Batas waktu baca</DocLink>. Berlaku untuk semua lalu lintas di port 80/443.</>,
+  ],
+  [
     <>Build: <em>repository not found</em> / 128</>,
     "Repo privat tanpa Kredensial Git, token kedaluwarsa, atau branch salah.",
     <>Tambahkan kredensial di Integrasi<PathArrow />Kredensial Git dan pilih di aplikasi; cek nama branch.</>,

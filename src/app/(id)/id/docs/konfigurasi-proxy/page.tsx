@@ -159,22 +159,42 @@ export default function Page() {
       </P>
       <Ul>
         <li>
-          Atur <strong>Batas waktu baca proxy</strong> di Infrastruktur
-          <PathArrow />Environment (owner), atau <Code>PROXY_READ_TIMEOUT</Code>{" "}
-          di <Code>.env.dist</Code>: detik utuh (<Code>300</Code>) atau durasi
-          (<Code>300s</Code>, <Code>5m</Code>), 1 sampai 86400. Kosong berarti
-          bawaan Traefik; nilai yang tidak valid diabaikan dengan peringatan di log API.
+          Atur <strong>Batas waktu baca</strong> di Infrastruktur
+          <PathArrow />Reverse proxy (owner): <strong>Bawaan</strong> (60
+          dtk), <strong>10 menit</strong>, <strong>1 jam</strong> atau nilai
+          kustom (<Code>300</Code>, <Code>5m</Code>, <Code>1h30m</Code>; 1
+          detik sampai 24 jam). Nilainya disimpan di database panel, terpisah
+          untuk proxy host aoox dan tiap proxy server remote (pilih lewat{" "}
+          <strong>Proxy di</strong> di bagian atas halaman).
         </li>
         <li>
-          Ini konfigurasi <strong>statis</strong> proxy, jadi baru berlaku
-          setelah proxy dipasang ulang: pakai <strong>Pasang ulang proxy</strong>{" "}
-          di halaman Reverse proxy (beberapa detik tanpa layanan; sertifikat dan
-          rute tetap). Halaman itu menampilkan nilai yang dipakai proxy yang
-          berjalan dan memperingatkan bila berbeda dari pengaturan.
+          Ini konfigurasi <strong>statis</strong> proxy, jadi menyimpan
+          perubahan pada proxy yang berjalan membuat ulang container Traefik
+          setelah kamu konfirmasi (beberapa detik tanpa layanan untuk semua
+          domain di dalamnya; sertifikat, rute, dan pengaturan DNS-01 tetap).
+          Proxy yang berhenti atau belum ada hanya menyimpan nilainya. Kartu itu
+          menampilkan nilai yang dikonfigurasi dan memperingatkan bila proxy yang
+          berjalan masih memakai nilai lain; <strong>Terapkan</strong> membuatnya
+          ulang.
         </li>
         <li>
-          Pengaturan ini milik panel dan diterapkan ke <strong>setiap proxy yang
-          dipasang aoox</strong>, termasuk di server remote (pasang ulang dari Server remote).
+          Berlaku untuk <strong>semua lalu lintas lewat proxy itu</strong> di
+          port 80 dan 443, bukan hanya satu aplikasi atau registry.
+        </li>
+        <li>
+          Variabel lama <Code>PROXY_READ_TIMEOUT</Code> di <Code>.env.dist</Code>{" "}
+          tetap berfungsi sebagai cadangan: dipakai selama belum ada nilai
+          tersimpan di panel (kartu lalu menulis &ldquo;dari environment
+          API&rdquo;). Memilih <strong>Bawaan</strong> menghapus nilai tersimpan,
+          sehingga variabel itu (atau 60 dtk Traefik) berlaku lagi. Kolom yang
+          dulu ada di Infrastruktur<PathArrow />Environment sudah dihapus.
+        </li>
+        <li>
+          Kasus yang paling sering: push layer image besar lewat domain{" "}
+          <DocLink href="/id/docs/registry">registry</DocLink> gagal dengan{" "}
+          <Code>unknown: Client Closed Request</Code> bila unggahannya lebih lama
+          dari batas waktu baca. Halaman Registry memperingatkannya selama proxy
+          berjalan dengan 60 dtk atau kurang; naikkan batasnya di sana.
         </li>
         <li>
           Sesuatu di depan Traefik punya batas sendiri. Misalnya domain lewat
