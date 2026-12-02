@@ -30,6 +30,35 @@ export const CHANGELOG_REPOS = ["aoox-api", "aoox-web", "aoox-cli", "aoox-landin
 
 export const RELEASES: Release[] = [
   {
+    version: "0.1.4",
+    date: "2026-12-02",
+    channel: "stable",
+    groups: [
+      {
+        kind: "changed",
+        items: [
+          {
+            id: "**Batas waktu baca proxy kini diatur dari panel**, bukan lewat variabel environment. Kartu \"Batas waktu baca\" di halaman Reverse proxy (dengan pilihan cepat Bawaan, 10 menit, 1 jam, atau nilai sendiri seperti `300`, `5m`, `1h30m`) berlaku untuk proxy host aoox dan untuk setiap server remote lewat \"Proxy di\". Menyimpan pada proxy yang berjalan meminta konfirmasi karena proxy dibuat ulang dan aplikasi yang dirutekan tidak dapat diakses beberapa detik. Instalasi lama tetap memakai `PROXY_READ_TIMEOUT` sebagai nilai cadangan, dan kolom di bawah Environment kini hanya menunjuk ke halaman Proxy.",
+            en: "**The proxy read timeout is now set from the panel** instead of an environment variable. A \"Read timeout\" card on the Reverse proxy page (quick choices Default, 10 minutes, 1 hour, or a custom value such as `300`, `5m`, `1h30m`) applies to the aoox host proxy and to each remote server through \"Proxy on\". Saving on a running proxy asks for confirmation because the proxy is recreated and routed apps are unreachable for a few seconds. Existing installs keep using `PROXY_READ_TIMEOUT` as a fallback, and the field under Environment now just points to the Proxy page.",
+          },
+        ],
+      },
+      {
+        kind: "fixed",
+        items: [
+          {
+            id: "**Halaman Registry memperingatkan saat push layer besar bisa terputus**: jika registry memakai domain dan proxy berjalan dengan batas waktu baca 60 detik atau kurang, muncul peringatan tentang error `Client Closed Request` saat push, disertai tautan ke pengaturan proxy. Menaikkan batas ini berlaku untuk semua lalu lintas di port 80 dan 443, bukan hanya registry.",
+            en: "**The Registry page warns when large layer pushes may be cut off**: when the registry has a domain and the proxy runs with a read timeout of 60 seconds or less, a notice explains the `Client Closed Request` push error and links to the proxy setting. Raising it affects all traffic on ports 80 and 443, not only the registry.",
+          },
+          {
+            id: "**Dokumentasi**: halaman konfigurasi proxy menjelaskan kartu Batas waktu baca, dan troubleshooting baru untuk `unknown: Client Closed Request` atau `invalid content range` saat push layer besar ke domain registry.",
+            en: "**Docs**: the proxy configuration page describes the Read timeout card, and a new troubleshooting entry covers `unknown: Client Closed Request` or `invalid content range` when pushing a large layer to the registry domain.",
+          },
+        ],
+      },
+    ],
+  },
+  {
     version: "0.1.3",
     date: "2026-12-01",
     channel: "stable",

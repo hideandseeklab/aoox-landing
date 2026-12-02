@@ -8,6 +8,10 @@ Versions below 1.0.0 may include breaking changes in a minor release.
 
 ## [Unreleased]
 
+## [0.1.4] - 2026-12-02
+
+Documentation updates: the proxy read timeout is now set from the panel, and troubleshooting for `Client Closed Request` and `invalid content range` when pushing large registry layers.
+
 ### Changed
 
 - Docs (English and Indonesian): the proxy configuration page describes the new Read timeout card on the Reverse proxy page (stored in the panel, confirmation before the proxy is recreated, `PROXY_READ_TIMEOUT` kept as a fallback).
@@ -555,7 +559,8 @@ First stable release of the site and docs. The docs and the changelog page now d
   previews, registry, webhooks, user roles, the CLI, and troubleshooting.
 - Static export + automatic deploy to GitHub Pages on every push to `main`.
 
-[Unreleased]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.3...HEAD
+[Unreleased]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.4...HEAD
+[0.1.4]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.3...v0.1.4
 [0.1.3]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.2...v0.1.3
 [0.1.2]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.1...v0.1.2
 [0.1.1]: https://github.com/hideandseeklab/aoox-landing/compare/v0.1.0...v0.1.1
